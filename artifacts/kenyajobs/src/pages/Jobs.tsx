@@ -1,21 +1,17 @@
-import { useState, useEffect } from "react";
-import { useLocation } from "wouter";
+import { useState } from "react";
 import { useListJobs, useListCategories, useListCounties } from "@workspace/api-client-react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
-import { MapPin, Search, SlidersHorizontal, Briefcase } from "lucide-react";
-import { formatSalary, timeAgo } from "@/lib/api";
-import { Link } from "wouter";
+import { Card, CardContent } from "@/components/ui/card";
+import { Search, SlidersHorizontal, Briefcase } from "lucide-react";
+import JobCard from "@/components/JobCard";
 
 const JOB_TYPES = ["full-time", "part-time", "contract", "internship", "attachment", "volunteer", "remote", "hybrid"];
 const EXPERIENCE_LEVELS = ["entry", "mid", "senior", "executive"];
 
 export default function Jobs() {
-  const [location] = useLocation();
   const params = new URLSearchParams(typeof window !== "undefined" ? window.location.search : "");
 
   const [search, setSearch] = useState(params.get("search") || "");
@@ -25,6 +21,7 @@ export default function Jobs() {
   const [experienceLevel, setExperienceLevel] = useState("all");
   const [page, setPage] = useState(1);
   const [showFilters, setShowFilters] = useState(false);
+  const [searchInput, setSearchInput] = useState(search);
 
   const queryParams = {
     search: search || undefined,
@@ -44,30 +41,33 @@ export default function Jobs() {
   const total = data?.total || 0;
   const totalPages = Math.ceil(total / 12);
 
+  const handleSearch = () => { setSearch(searchInput); setPage(1); };
+
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-background">
       {/* Search header */}
-      <div className="bg-secondary text-white py-10 px-4">
+      <div className="bg-secondary dark:bg-secondary/80 text-white py-10 px-4">
         <div className="max-w-5xl mx-auto">
-          <h1 className="text-3xl font-bold mb-6">Find Your Perfect Job</h1>
+          <h1 className="text-3xl font-bold mb-2">Find Your Perfect Job in Kenya</h1>
+          <p className="text-white/70 mb-6">{total > 0 ? `${total} opportunities across all 47 counties` : "Opportunities across all 47 counties"}</p>
           <div className="flex gap-3 flex-col sm:flex-row">
             <div className="flex-1 flex items-center gap-2 bg-white/10 border border-white/20 rounded-xl px-4">
               <Search className="w-4 h-4 text-white/60 flex-shrink-0" />
               <Input
-                value={search}
-                onChange={e => setSearch(e.target.value)}
-                placeholder="Job title, keyword..."
+                value={searchInput}
+                onChange={e => setSearchInput(e.target.value)}
+                onKeyDown={e => e.key === "Enter" && handleSearch()}
+                placeholder="Job title, keyword, company..."
                 className="border-0 bg-transparent text-white placeholder:text-white/50 focus-visible:ring-0"
-                onKeyDown={e => e.key === "Enter" && setPage(1)}
               />
             </div>
-            <Button onClick={() => setPage(1)} className="bg-primary hover:bg-primary/90 text-white px-8 rounded-xl">Search</Button>
+            <Button onClick={handleSearch} className="bg-primary hover:bg-primary/90 text-white px-8 rounded-xl">Search</Button>
             <Button
               variant="outline"
               onClick={() => setShowFilters(!showFilters)}
               className="border-white/20 text-white hover:bg-white/10 gap-2"
             >
-              <SlidersHorizontal className="w-4 h-4" /> Filters
+              <SlidersHorizontal className="w-4 h-4" /> Filters {showFilters ? "▲" : "▼"}
             </Button>
           </div>
         </div>
@@ -78,7 +78,7 @@ export default function Jobs() {
         <aside className={`lg:block lg:w-64 flex-shrink-0 ${showFilters ? "block" : "hidden"}`}>
           <Card>
             <CardContent className="p-5 space-y-5">
-              <div className="font-semibold text-secondary">Filters</div>
+              <div className="font-semibold text-foreground">Filters</div>
               <div>
                 <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-2 block">County</label>
                 <Select value={county} onValueChange={v => { setCounty(v); setPage(1); }}>
@@ -119,7 +119,7 @@ export default function Jobs() {
                   </SelectContent>
                 </Select>
               </div>
-              <Button variant="outline" className="w-full" onClick={() => { setCounty("all"); setCategory("all"); setJobType("all"); setExperienceLevel("all"); setSearch(""); setPage(1); }}>
+              <Button variant="outline" className="w-full" onClick={() => { setCounty("all"); setCategory("all"); setJobType("all"); setExperienceLevel("all"); setSearch(""); setSearchInput(""); setPage(1); }}>
                 Clear Filters
               </Button>
             </CardContent>
@@ -129,56 +129,26 @@ export default function Jobs() {
         {/* Job list */}
         <div className="flex-1 min-w-0">
           <div className="flex items-center justify-between mb-5">
-            <p className="text-sm text-muted-foreground">{isLoading ? "Loading..." : `${total} jobs found`}</p>
+            <p className="text-sm text-muted-foreground">
+              {isLoading ? "Loading..." : `${total} job${total !== 1 ? "s" : ""} found`}
+            </p>
           </div>
           {isLoading ? (
-            <div className="grid gap-4">
-              {Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} className="h-32 rounded-xl" />)}
+            <div className="grid md:grid-cols-2 gap-4">
+              {Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} className="h-44 rounded-xl" />)}
             </div>
           ) : jobs.length === 0 ? (
             <div className="text-center py-20 text-muted-foreground">
               <Briefcase className="w-12 h-12 mx-auto mb-4 opacity-30" />
               <p className="text-lg font-medium">No jobs found</p>
-              <p className="text-sm mt-1">Try adjusting your search filters</p>
+              <p className="text-sm mt-1">Try adjusting your search or filters</p>
             </div>
           ) : (
-            <div className="grid gap-4">
-              {jobs.map(job => (
-                <Link key={job.id} href={`/jobs/${job.id}`}>
-                  <Card className="hover:shadow-md hover:border-primary/20 transition-all cursor-pointer group">
-                    <CardContent className="p-5">
-                      <div className="flex items-start justify-between gap-4">
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2 flex-wrap">
-                            <h3 className="font-semibold text-secondary group-hover:text-primary transition-colors">{job.title}</h3>
-                            {job.isFeatured && <Badge className="bg-accent/10 text-accent border-accent/20 text-xs">Featured</Badge>}
-                          </div>
-                          <div className="text-sm text-muted-foreground mt-1">{job.companyName}</div>
-                          <div className="flex flex-wrap gap-2 mt-3">
-                            <Badge variant="outline" className="text-xs flex items-center gap-1">
-                              <MapPin className="w-3 h-3" />{job.county}
-                            </Badge>
-                            <Badge variant="outline" className="text-xs capitalize">{job.jobType}</Badge>
-                            <Badge variant="outline" className="text-xs capitalize">{job.experienceLevel}</Badge>
-                            {job.category && <Badge variant="outline" className="text-xs capitalize">{job.category}</Badge>}
-                          </div>
-                        </div>
-                        <div className="text-right flex-shrink-0">
-                          {(job.salaryMin || job.salaryMax) && (
-                            <div className="text-sm font-semibold text-primary">{formatSalary(job.salaryMin, job.salaryMax)}</div>
-                          )}
-                          <div className="text-xs text-muted-foreground mt-1">{timeAgo(job.createdAt)}</div>
-                          <div className="text-xs text-muted-foreground">{job.applicationCount} applied</div>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                </Link>
-              ))}
+            <div className="grid md:grid-cols-2 gap-4">
+              {jobs.map(job => <JobCard key={job.id} job={job} />)}
             </div>
           )}
 
-          {/* Pagination */}
           {totalPages > 1 && (
             <div className="flex items-center justify-center gap-2 mt-8">
               <Button variant="outline" size="sm" disabled={page === 1} onClick={() => setPage(p => p - 1)}>Previous</Button>

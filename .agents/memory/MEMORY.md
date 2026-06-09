@@ -1,0 +1,3 @@
+- [Seed script deps](seed-script.md) — scripts package needs drizzle-orm and pg as explicit deps (not just through @workspace/db); catalog: works for drizzle-orm, pg needs semver.
+- [DB schema rebuild](db-lib-rebuild.md) — after adding new schema files, must run `pnpm run typecheck:libs` before API server picks up new exported table types.
+- [Saved jobs routing](saved-jobs-routing.md) — `/jobs/saved/*` must be mounted BEFORE `/jobs` in routes/index.ts or Express matches `:id` pattern first.
