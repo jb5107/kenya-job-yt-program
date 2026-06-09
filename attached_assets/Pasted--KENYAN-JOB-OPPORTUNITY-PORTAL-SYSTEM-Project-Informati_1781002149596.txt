@@ -1,0 +1,561 @@
+# KENYAN JOB OPPORTUNITY PORTAL SYSTEM
+
+## Project Information
+
+**Project Name:** Kenyan Job Opportunity Portal
+
+**Project Owner:** Emmanuel Mutinda
+
+**Email:** [emj5107@gmail.com](mailto:emj5107@gmail.com)
+
+**Phone:** +254716390672
+
+**Country:** Kenya
+
+**Target Users:**
+
+* Job Seekers
+* Employers / Business Owners
+* System Administrators
+
+---
+
+# 1. PROJECT OVERVIEW
+
+The Kenyan Job Opportunity Portal is a web-based recruitment platform designed to connect job seekers with employers across Kenya. The system will provide a centralized platform where employers can advertise vacancies while job seekers search and apply for opportunities.
+
+The platform will support county-based recruitment, internship opportunities, government jobs, NGO opportunities, SME recruitment, and youth employment programs.
+
+---
+
+# 2. JOB SEEKER MODULE
+
+## 2.1 Account Management
+
+### Registration
+
+* Create account using email
+* Register using National ID
+* Verify account through email
+* Phone number verification
+* Accept terms and conditions
+
+### Login & Security
+
+* Secure login
+* Logout functionality
+* Password reset
+* Change password
+* Two-factor authentication (optional)
+* Account recovery
+
+### Profile Management
+
+* Update personal information
+* Upload profile picture
+* Update contact information
+* Add social media links
+* Add professional summary
+
+---
+
+## 2.2 CV & Portfolio Management
+
+### CV Management
+
+* Upload CV (PDF, DOC, DOCX)
+* Generate CV online
+* Download CV
+* Edit CV details
+
+### Qualifications
+
+* Add educational background
+* Add certifications
+* Upload certificates
+* Add professional licenses
+* Upload transcripts
+
+### Skills Management
+
+* Add technical skills
+* Add soft skills
+* Add languages spoken
+* Add proficiency levels
+
+### Work Experience
+
+* Add previous employers
+* Add job titles
+* Add responsibilities
+* Add employment duration
+
+### Portfolio Management
+
+* Upload projects
+* Upload project documents
+* Add project links
+* Add GitHub portfolio
+* Add website portfolio
+
+---
+
+## 2.3 Job Search Module
+
+### Search Functions
+
+* Search by job title
+* Search by company
+* Search by keyword
+* Search by location
+
+### County Search
+
+* Nairobi
+* Mombasa
+* Kisumu
+* Nakuru
+* Eldoret
+* Nyeri
+* Meru
+* Machakos
+* All 47 Counties
+
+### Filters
+
+* Salary range
+* Job category
+* Industry
+* Job type
+* Experience level
+* Education level
+
+### Job Types
+
+* Full-time
+* Part-time
+* Contract
+* Internship
+* Attachment
+* Volunteer
+* Remote
+* Hybrid
+
+---
+
+## 2.4 Job Application Module
+
+### Applications
+
+* Apply for jobs
+* Upload customized CV
+* Upload cover letter
+* Save draft applications
+
+### Tracking
+
+* Track application status
+* View shortlisted jobs
+* View rejected applications
+* View pending applications
+
+### History
+
+* Download application history
+* Print application records
+* Generate application reports
+
+---
+
+## 2.5 Notifications Module
+
+### Alerts
+
+* Job alerts
+* New job postings
+* Employer responses
+* Application updates
+
+### Communication
+
+* Email notifications
+* SMS notifications
+* Push notifications
+
+### Reminders
+
+* Interview reminders
+* Application deadlines
+* Profile completion reminders
+
+---
+
+## 2.6 Communication Module
+
+### Messaging
+
+* Chat with employers
+* Direct messaging
+* Respond to employer messages
+
+### Interviews
+
+* Receive interview invitations
+* Confirm attendance
+* Request rescheduling
+* Join virtual interviews
+
+---
+
+# 3. EMPLOYER / BUSINESS OWNER MODULE
+
+## 3.1 Company Account Management
+
+### Registration
+
+* Register company account
+* Verify company email
+* Verify phone number
+
+### Company Profile
+
+* Upload company logo
+* Upload company banner
+* Add company description
+* Add company location
+* Add website link
+* Add social media pages
+
+### Company Information
+
+* Business registration number
+* KRA PIN
+* Industry type
+* Number of employees
+
+---
+
+## 3.2 Job Management
+
+### Job Posting
+
+* Create job advertisements
+* Save draft jobs
+* Publish jobs
+* Schedule job postings
+
+### Job Editing
+
+* Edit job details
+* Update requirements
+* Extend deadlines
+* Close vacancies
+
+### Job Categories
+
+* ICT Jobs
+* Finance Jobs
+* Engineering Jobs
+* Medical Jobs
+* Government Jobs
+* NGO Jobs
+* Sales Jobs
+* Marketing Jobs
+* Education Jobs
+
+---
+
+## 3.3 Applicant Management
+
+### Applicant Review
+
+* View applicants
+* Search applicants
+* Filter applicants
+
+### Candidate Actions
+
+* Download CVs
+* Shortlist candidates
+* Reject candidates
+* Approve candidates
+
+### Interview Management
+
+* Schedule interviews
+* Send interview invitations
+* Manage interview schedules
+* Record interview outcomes
+
+---
+
+## 3.4 Communication Module
+
+### Employer Messaging
+
+* Message applicants
+* Send interview invitations
+* Send job offers
+* Send rejection notices
+
+---
+
+## 3.5 Reports & Analytics
+
+### Recruitment Statistics
+
+* Number of applicants
+* Number shortlisted
+* Number hired
+
+### Job Performance
+
+* Job views
+* Application rates
+* Time-to-hire metrics
+
+### Export Features
+
+* PDF reports
+* Excel reports
+* CSV reports
+
+---
+
+## 3.6 Subscription & Payments
+
+### Premium Services
+
+* Featured job posts
+* Sponsored jobs
+* Company promotion
+
+### Payments
+
+* M-Pesa Integration
+* Airtel Money Integration
+* Card payments
+
+### Billing
+
+* View invoices
+* Payment history
+* Subscription management
+
+---
+
+# 4. ADMIN PANEL MODULE
+
+## 4.1 User Management
+
+### Job Seeker Management
+
+* View all job seekers
+* Activate accounts
+* Suspend accounts
+* Delete accounts
+
+### Employer Management
+
+* Verify employers
+* Approve registrations
+* Reject registrations
+* Suspend employers
+
+---
+
+## 4.2 Job Management
+
+### Job Oversight
+
+* View all jobs
+* Approve jobs
+* Remove fake jobs
+* Edit inappropriate jobs
+
+### Monitoring
+
+* Monitor active jobs
+* Monitor expired jobs
+* Monitor premium jobs
+
+---
+
+## 4.3 Company Management
+
+### Verification
+
+* Verify businesses
+* Validate documents
+* Approve companies
+
+### Fraud Prevention
+
+* Blacklist fraudulent employers
+* Investigate complaints
+* Manage disputes
+
+---
+
+## 4.4 System Monitoring
+
+### Dashboard
+
+* Real-time statistics
+* Active users
+* Daily activity
+
+### Security Monitoring
+
+* Login history
+* Failed login attempts
+* Suspicious activities
+
+---
+
+## 4.5 Reports & Analytics
+
+### System Reports
+
+* Total users
+* Total employers
+* Total jobs
+* Total applications
+
+### Monthly Reports
+
+* User growth
+* Recruitment trends
+* Revenue reports
+
+### Export
+
+* PDF
+* Excel
+* CSV
+
+---
+
+## 4.6 Content Management
+
+### Categories
+
+* Manage job categories
+* Manage sectors
+* Manage industries
+
+### Counties
+
+* Manage all 47 counties
+* Add new locations
+
+### Information Pages
+
+* FAQs
+* Announcements
+* Blog posts
+* Terms & Conditions
+* Privacy Policy
+
+---
+
+## 4.7 Security Management
+
+### Permissions
+
+* Manage admin roles
+* Access control
+
+### Backup
+
+* Automated database backup
+* Restore data
+* Disaster recovery
+
+---
+
+# 5. KENYAN-SPECIFIC FEATURES
+
+### National ID Verification
+
+* Verify applicant identity
+* Prevent duplicate accounts
+
+### County-Based Recruitment
+
+* Search jobs by county
+* County analytics
+
+### Internship & Attachment Programs
+
+* University attachment opportunities
+* Graduate trainee programs
+
+### Government & NGO Jobs
+
+* Government recruitment opportunities
+* NGO vacancies
+
+### Youth Employment Programs
+
+* Youth empowerment opportunities
+* Internship opportunities
+
+### SME Recruitment Support
+
+* Small business recruitment tools
+
+### Certificate Verification
+
+* Upload and verify certificates
+
+### Mobile Money Integration
+
+* M-Pesa STK Push
+* M-Pesa Paybill
+* Airtel Money
+
+---
+
+# 6. DATABASE MODULES
+
+1. Users
+2. Roles
+3. Permissions
+4. Job Seekers
+5. Employers
+6. Companies
+7. Jobs
+8. Applications
+9. Interviews
+10. Messages
+11. Notifications
+12. Payments
+13. Reports
+14. Counties
+15. Categories
+16. Certificates
+17. Skills
+18. Work Experience
+19. Portfolio Projects
+20. Admin Management
+21. Audit Logs
+22. System Settings
+
+---
+
+# 7. CONTACT INFORMATION
+
+Project Owner: Emmanuel Mutinda
+
+Email: [emj5107@gmail.com](mailto:emj5107@gmail.com)
+
+Phone: +254716390672
+
+Country: Kenya
+
+Support Email: [emj5107@gmail.com](mailto:emj5107@gmail.com)
+
+Technical Support Contact: +254716390672
+
+Copyright © 2026 Emmanuel Mutinda. All Rights Reserved.

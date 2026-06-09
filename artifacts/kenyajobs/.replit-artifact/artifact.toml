@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Kenyan Job Opportunity Portal"
+version = "1.0.0"
+id = "artifacts/kenyajobs"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23357
+
+[services.development]
+run = "pnpm --filter @workspace/kenyajobs run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/kenyajobs", "run", "build" ]
+publicDir = "artifacts/kenyajobs/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23357"
+BASE_PATH = "/"

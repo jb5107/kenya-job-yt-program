@@ -1,22 +1,35 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Kenyan Job Opportunity Portal API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: auth
+    description: Authentication
+  - name: jobs
+    description: Job listings
+  - name: applications
+    description: Job applications
+  - name: companies
+    description: Employer companies
+  - name: categories
+    description: Job categories
+  - name: counties
+    description: Kenyan counties
+  - name: dashboard
+    description: Dashboard and analytics
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +37,583 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /auth/register:
+    post:
+      operationId: register
+      tags: [auth]
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserRegistration"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "400":
+          description: Bad request
+
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: Login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginInput"
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "401":
+          description: Unauthorized
+
+  /auth/logout:
+    post:
+      operationId: logout
+      tags: [auth]
+      summary: Logout
+      responses:
+        "200":
+          description: Logged out
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /auth/me:
+    get:
+      operationId: getMe
+      tags: [auth]
+      summary: Get current user
+      responses:
+        "200":
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          description: Unauthorized
+
+  /jobs:
+    get:
+      operationId: listJobs
+      tags: [jobs]
+      summary: List jobs with filters
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: county
+          in: query
+          schema:
+            type: string
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: jobType
+          in: query
+          schema:
+            type: string
+        - name: experienceLevel
+          in: query
+          schema:
+            type: string
+        - name: salaryMin
+          in: query
+          schema:
+            type: integer
+        - name: salaryMax
+          in: query
+          schema:
+            type: integer
+        - name: page
+          in: query
+          schema:
+            type: integer
+        - name: limit
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Job list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JobListResponse"
+
+    post:
+      operationId: createJob
+      tags: [jobs]
+      summary: Create a job listing
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JobInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Job"
+
+  /jobs/featured:
+    get:
+      operationId: listFeaturedJobs
+      tags: [jobs]
+      summary: Get featured and trending jobs
+      responses:
+        "200":
+          description: Featured jobs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Job"
+
+  /jobs/{id}:
+    get:
+      operationId: getJob
+      tags: [jobs]
+      summary: Get a job by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Job details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Job"
+        "404":
+          description: Not found
+
+    patch:
+      operationId: updateJob
+      tags: [jobs]
+      summary: Update a job
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JobUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Job"
+
+    delete:
+      operationId: deleteJob
+      tags: [jobs]
+      summary: Delete a job
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /jobs/{id}/apply:
+    post:
+      operationId: applyToJob
+      tags: [applications]
+      summary: Apply to a job
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ApplicationInput"
+      responses:
+        "201":
+          description: Application submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Application"
+
+  /applications:
+    get:
+      operationId: listMyApplications
+      tags: [applications]
+      summary: List current user's applications
+      responses:
+        "200":
+          description: Applications list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Application"
+
+  /applications/{id}:
+    get:
+      operationId: getApplication
+      tags: [applications]
+      summary: Get application detail
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Application
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Application"
+
+    patch:
+      operationId: updateApplication
+      tags: [applications]
+      summary: Update application status (employer action)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ApplicationUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Application"
+
+  /employer/jobs:
+    get:
+      operationId: listEmployerJobs
+      tags: [jobs]
+      summary: List employer's own job postings
+      responses:
+        "200":
+          description: Employer job listings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Job"
+
+  /employer/jobs/{id}/applicants:
+    get:
+      operationId: listJobApplicants
+      tags: [applications]
+      summary: List applicants for a job
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Applicants list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Application"
+
+  /companies:
+    get:
+      operationId: listCompanies
+      tags: [companies]
+      summary: List companies
+      responses:
+        "200":
+          description: Companies
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Company"
+
+    post:
+      operationId: createCompany
+      tags: [companies]
+      summary: Create company profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CompanyInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Company"
+
+  /companies/{id}:
+    get:
+      operationId: getCompany
+      tags: [companies]
+      summary: Get company details
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Company details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Company"
+
+    patch:
+      operationId: updateCompany
+      tags: [companies]
+      summary: Update company profile
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CompanyUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Company"
+
+  /categories:
+    get:
+      operationId: listCategories
+      tags: [categories]
+      summary: List job categories
+      responses:
+        "200":
+          description: Categories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Category"
+
+  /counties:
+    get:
+      operationId: listCounties
+      tags: [counties]
+      summary: List all 47 Kenyan counties
+      responses:
+        "200":
+          description: Counties
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/County"
+
+  /dashboard/seeker:
+    get:
+      operationId: getSeekerDashboard
+      tags: [dashboard]
+      summary: Job seeker dashboard summary
+      responses:
+        "200":
+          description: Dashboard data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SeekerDashboard"
+
+  /dashboard/employer:
+    get:
+      operationId: getEmployerDashboard
+      tags: [dashboard]
+      summary: Employer dashboard summary
+      responses:
+        "200":
+          description: Employer stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EmployerDashboard"
+
+  /dashboard/admin:
+    get:
+      operationId: getAdminDashboard
+      tags: [dashboard]
+      summary: Admin dashboard summary
+      responses:
+        "200":
+          description: Admin stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminDashboard"
+
+  /profile:
+    get:
+      operationId: getProfile
+      tags: [auth]
+      summary: Get job seeker profile
+      responses:
+        "200":
+          description: Profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+
+    patch:
+      operationId: updateProfile
+      tags: [auth]
+      summary: Update job seeker profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProfileUpdate"
+      responses:
+        "200":
+          description: Updated profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+
+  /admin/users:
+    get:
+      operationId: adminListUsers
+      tags: [dashboard]
+      summary: Admin list all users
+      responses:
+        "200":
+          description: All users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/User"
+
+  /admin/users/{id}/status:
+    patch:
+      operationId: adminUpdateUserStatus
+      tags: [dashboard]
+      summary: Admin activate/suspend a user
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserStatusUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  /admin/jobs/{id}/status:
+    patch:
+      operationId: adminUpdateJobStatus
+      tags: [dashboard]
+      summary: Admin approve/reject a job
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JobStatusUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Job"
+
 components:
   schemas:
     HealthStatus:
@@ -31,6 +621,481 @@ components:
       properties:
         status:
           type: string
-      required:
-        - status
+      required: [status]
 
+    MessageResponse:
+      type: object
+      properties:
+        message:
+          type: string
+      required: [message]
+
+    User:
+      type: object
+      required: [id, email, role, status, createdAt]
+      properties:
+        id:
+          type: integer
+        email:
+          type: string
+        fullName:
+          type: ["string", "null"]
+        phone:
+          type: ["string", "null"]
+        role:
+          type: string
+          enum: [seeker, employer, admin]
+        status:
+          type: string
+          enum: [active, suspended, pending]
+        avatarUrl:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    UserRegistration:
+      type: object
+      required: [email, password, role]
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+        fullName:
+          type: string
+        phone:
+          type: string
+        role:
+          type: string
+          enum: [seeker, employer]
+
+    LoginInput:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+
+    AuthResponse:
+      type: object
+      required: [user, token]
+      properties:
+        user:
+          $ref: "#/components/schemas/User"
+        token:
+          type: string
+
+    Profile:
+      type: object
+      required: [userId]
+      properties:
+        userId:
+          type: integer
+        headline:
+          type: ["string", "null"]
+        summary:
+          type: ["string", "null"]
+        location:
+          type: ["string", "null"]
+        county:
+          type: ["string", "null"]
+        skills:
+          type: array
+          items:
+            type: string
+        linkedinUrl:
+          type: ["string", "null"]
+        githubUrl:
+          type: ["string", "null"]
+        websiteUrl:
+          type: ["string", "null"]
+        cvUrl:
+          type: ["string", "null"]
+        experienceYears:
+          type: ["integer", "null"]
+        educationLevel:
+          type: ["string", "null"]
+
+    ProfileUpdate:
+      type: object
+      properties:
+        headline:
+          type: string
+        summary:
+          type: string
+        location:
+          type: string
+        county:
+          type: string
+        skills:
+          type: array
+          items:
+            type: string
+        linkedinUrl:
+          type: string
+        githubUrl:
+          type: string
+        websiteUrl:
+          type: string
+        experienceYears:
+          type: integer
+        educationLevel:
+          type: string
+
+    Job:
+      type: object
+      required: [id, title, companyId, companyName, county, category, jobType, status, createdAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        companyId:
+          type: integer
+        companyName:
+          type: string
+        companyLogoUrl:
+          type: ["string", "null"]
+        county:
+          type: string
+        location:
+          type: ["string", "null"]
+        category:
+          type: string
+        jobType:
+          type: string
+          enum: [full-time, part-time, contract, internship, attachment, volunteer, remote, hybrid]
+        experienceLevel:
+          type: string
+          enum: [entry, mid, senior, executive]
+        description:
+          type: ["string", "null"]
+        requirements:
+          type: ["string", "null"]
+        salaryMin:
+          type: ["integer", "null"]
+        salaryMax:
+          type: ["integer", "null"]
+        applicationDeadline:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [draft, published, closed, rejected]
+        isFeatured:
+          type: boolean
+        viewCount:
+          type: integer
+        applicationCount:
+          type: integer
+        createdAt:
+          type: string
+
+    JobInput:
+      type: object
+      required: [title, county, category, jobType, experienceLevel]
+      properties:
+        title:
+          type: string
+        county:
+          type: string
+        location:
+          type: string
+        category:
+          type: string
+        jobType:
+          type: string
+        experienceLevel:
+          type: string
+        description:
+          type: string
+        requirements:
+          type: string
+        salaryMin:
+          type: integer
+        salaryMax:
+          type: integer
+        applicationDeadline:
+          type: string
+
+    JobUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        county:
+          type: string
+        location:
+          type: string
+        category:
+          type: string
+        jobType:
+          type: string
+        experienceLevel:
+          type: string
+        description:
+          type: string
+        requirements:
+          type: string
+        salaryMin:
+          type: integer
+        salaryMax:
+          type: integer
+        applicationDeadline:
+          type: string
+        status:
+          type: string
+
+    JobStatusUpdate:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [published, rejected, closed]
+
+    JobListResponse:
+      type: object
+      required: [jobs, total, page, limit]
+      properties:
+        jobs:
+          type: array
+          items:
+            $ref: "#/components/schemas/Job"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+
+    Application:
+      type: object
+      required: [id, jobId, seekerId, status, createdAt]
+      properties:
+        id:
+          type: integer
+        jobId:
+          type: integer
+        jobTitle:
+          type: ["string", "null"]
+        companyName:
+          type: ["string", "null"]
+        seekerId:
+          type: integer
+        seekerName:
+          type: ["string", "null"]
+        seekerEmail:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [pending, shortlisted, rejected, approved, interview_scheduled]
+        coverLetter:
+          type: ["string", "null"]
+        cvUrl:
+          type: ["string", "null"]
+        notes:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    ApplicationInput:
+      type: object
+      properties:
+        coverLetter:
+          type: string
+        cvUrl:
+          type: string
+
+    ApplicationUpdate:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [pending, shortlisted, rejected, approved, interview_scheduled]
+        notes:
+          type: string
+
+    Company:
+      type: object
+      required: [id, name, ownerId, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        ownerId:
+          type: integer
+        description:
+          type: ["string", "null"]
+        county:
+          type: ["string", "null"]
+        address:
+          type: ["string", "null"]
+        websiteUrl:
+          type: ["string", "null"]
+        logoUrl:
+          type: ["string", "null"]
+        industry:
+          type: ["string", "null"]
+        employeeCount:
+          type: ["string", "null"]
+        kraPin:
+          type: ["string", "null"]
+        isVerified:
+          type: boolean
+        createdAt:
+          type: string
+
+    CompanyInput:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        county:
+          type: string
+        address:
+          type: string
+        websiteUrl:
+          type: string
+        industry:
+          type: string
+        employeeCount:
+          type: string
+        kraPin:
+          type: string
+
+    CompanyUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        county:
+          type: string
+        address:
+          type: string
+        websiteUrl:
+          type: string
+        industry:
+          type: string
+        employeeCount:
+          type: string
+
+    Category:
+      type: object
+      required: [id, name, slug]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        slug:
+          type: string
+        iconName:
+          type: ["string", "null"]
+        jobCount:
+          type: integer
+
+    County:
+      type: object
+      required: [id, name, code]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        code:
+          type: integer
+
+    SeekerDashboard:
+      type: object
+      required: [totalApplications, pendingApplications, shortlistedApplications, rejectedApplications, recentApplications, recommendedJobs]
+      properties:
+        totalApplications:
+          type: integer
+        pendingApplications:
+          type: integer
+        shortlistedApplications:
+          type: integer
+        rejectedApplications:
+          type: integer
+        recentApplications:
+          type: array
+          items:
+            $ref: "#/components/schemas/Application"
+        recommendedJobs:
+          type: array
+          items:
+            $ref: "#/components/schemas/Job"
+
+    EmployerDashboard:
+      type: object
+      required: [totalJobs, activeJobs, totalApplicants, shortlisted, applicationsByStatus, recentApplicants]
+      properties:
+        totalJobs:
+          type: integer
+        activeJobs:
+          type: integer
+        totalApplicants:
+          type: integer
+        shortlisted:
+          type: integer
+        applicationsByStatus:
+          type: array
+          items:
+            $ref: "#/components/schemas/StatusCount"
+        recentApplicants:
+          type: array
+          items:
+            $ref: "#/components/schemas/Application"
+
+    AdminDashboard:
+      type: object
+      required: [totalUsers, totalSeekers, totalEmployers, totalJobs, totalApplications, newUsersThisMonth, newJobsThisMonth, categoryBreakdown, countyBreakdown]
+      properties:
+        totalUsers:
+          type: integer
+        totalSeekers:
+          type: integer
+        totalEmployers:
+          type: integer
+        totalJobs:
+          type: integer
+        totalApplications:
+          type: integer
+        newUsersThisMonth:
+          type: integer
+        newJobsThisMonth:
+          type: integer
+        categoryBreakdown:
+          type: array
+          items:
+            $ref: "#/components/schemas/StatusCount"
+        countyBreakdown:
+          type: array
+          items:
+            $ref: "#/components/schemas/StatusCount"
+
+    StatusCount:
+      type: object
+      required: [label, count]
+      properties:
+        label:
+          type: string
+        count:
+          type: integer
+
+    UserStatusUpdate:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [active, suspended]
