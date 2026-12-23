@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — KenyaJobs</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Dynamic Header Navbar -->
+  <header class="header">
+    <div class="container navbar" id="navbar"></div>
+  </header>
+
+  <!-- Login Main Content -->
+  <main class="container section">
+    
+    <div class="card auth-card">
+      <div class="auth-header">
+        <h1 class="auth-title">Welcome Back</h1>
+        <p style="color: var(--text-muted)">Sign in to manage your applications or post job listings</p>
+      </div>
+
+      <!-- Error Message Box -->
+      <div id="login-error-box" style="display: none; background-color: rgba(239, 68, 68, 0.1); color: var(--destructive); padding: 12px 16px; border-radius: var(--radius-sm); font-size: 0.9rem; margin-bottom: 20px; font-weight: 500;">
+        Incorrect email or password. Please try again.
+      </div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="email" class="form-label">Email Address</label>
+          <input type="email" id="email" class="form-control" placeholder="name@example.com" required autocomplete="username">
+        </div>
+        
+        <div class="form-group" style="margin-bottom: 24px">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" id="password" class="form-control" placeholder="••••••••" required autocomplete="current-password">
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">Sign In</button>
+      </form>
+
+      <p class="auth-redirect">
+        Don't have an account? <a href="register.html">Register here</a>
+      </p>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer"></footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+  
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (!window.Store) return;
+
+      const form = document.getElementById("login-form");
+      const errorBox = document.getElementById("login-error-box");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        errorBox.style.display = "none";
+
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+
+        const res = window.Store.login(email, password);
+        if (res.success) {
+          window.showToast("Successfully signed in!", "success");
+          
+          setTimeout(() => {
+            // Determine redirect path
+            const urlParams = new URLSearchParams(window.location.search);
+            const redirectUrl = urlParams.get("redirect");
+
+            if (redirectUrl) {
+              window.location.href = redirectUrl;
+            } else {
+              const role = res.user.role;
+              if (role === "seeker") {
+                window.location.href = "seeker-dashboard.html";
+              } else if (role === "employer") {
+                window.location.href = "employer-dashboard.html";
+              } else if (role === "admin") {
+                window.location.href = "admin-dashboard.html";
+              } else {
+                window.location.href = "index.html";
+              }
+            }
+          }, 800);
+        } else {
+          errorBox.textContent = res.message || "Failed to sign in. Please try again.";
+          errorBox.style.display = "block";
+          window.showToast(res.message || "Sign in failed.", "error");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

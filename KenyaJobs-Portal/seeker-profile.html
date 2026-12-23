@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Profile — KenyaJobs</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Dynamic Header Navbar -->
+  <header class="header">
+    <div class="container navbar" id="navbar"></div>
+  </header>
+
+  <!-- Seeker Profile Container -->
+  <main class="container">
+    <div class="dashboard-container">
+      
+      <!-- Sidebar Navigation -->
+      <aside class="dashboard-sidebar">
+        <div class="card" style="padding: 20px">
+          <ul class="sidebar-menu">
+            <li class="sidebar-item"><a href="seeker-dashboard.html"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
+            <li class="sidebar-item active"><a href="seeker-profile.html"><i data-lucide="user"></i> My Profile</a></li>
+            <li class="sidebar-item"><a href="jobs.html"><i data-lucide="briefcase"></i> Browse Jobs</a></li>
+            <li class="sidebar-item" style="border-top:1px solid var(--border-color); margin-top:10px; padding-top:10px"><a href="#" id="sidebar-logout-btn"><i data-lucide="log-out"></i> Log Out</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Profile Form Content -->
+      <section class="dashboard-content">
+        <div class="dash-header">
+          <div>
+            <h1 style="font-size: 1.75rem; font-family: var(--font-heading)">Manage Professional Profile</h1>
+            <p style="color: var(--text-muted)">Update your resume details for employers to see</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <form id="profile-edit-form">
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px" class="grid-2">
+              <div class="form-group">
+                <label for="prof-fullName" class="form-label">Full Name</label>
+                <input type="text" id="prof-fullName" class="form-control" placeholder="Emmanuel Mutinda" required>
+              </div>
+
+              <div class="form-group">
+                <label for="prof-headline" class="form-label">Professional Headline</label>
+                <input type="text" id="prof-headline" class="form-control" placeholder="Full-Stack Developer | 4 years experience" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="prof-summary" class="form-label">Professional Summary</label>
+              <textarea id="prof-summary" class="form-control" rows="5" placeholder="Write a brief professional summary introducing yourself and your goals..." required></textarea>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px" class="grid-2">
+              <div class="form-group">
+                <label for="prof-county" class="form-label">County</label>
+                <select id="prof-county" class="form-control" style="cursor: pointer" required>
+                  <option value="">Select County</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="prof-location" class="form-label">Detailed Location</label>
+                <input type="text" id="prof-location" class="form-control" placeholder="Westlands, Nairobi" required>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px" class="grid-2">
+              <div class="form-group">
+                <label for="prof-experience" class="form-label">Years of Experience</label>
+                <input type="number" id="prof-experience" class="form-control" placeholder="4" min="0" required>
+              </div>
+
+              <div class="form-group">
+                <label for="prof-education" class="form-label">Highest Education Level</label>
+                <select id="prof-education" class="form-control" style="cursor: pointer" required>
+                  <option value="">Select Level</option>
+                  <option value="High School">High School Diploma</option>
+                  <option value="Diploma">College Diploma</option>
+                  <option value="Bachelor's">Bachelor's Degree</option>
+                  <option value="Master's">Master's Degree</option>
+                  <option value="PhD">Doctorate (PhD)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 28px">
+              <label for="prof-skills" class="form-label">Key Skills (Comma-separated)</label>
+              <input type="text" id="prof-skills" class="form-control" placeholder="JavaScript, TypeScript, React, HTML, CSS, SQL, Python" required>
+              <span style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; display: block;">List your skills separated by commas (e.g. React, Java, Management).</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="padding: 12px 30px;">Save Profile Changes</button>
+          </form>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer"></footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/pages/seeker-profile.js"></script>
+</body>
+</html>

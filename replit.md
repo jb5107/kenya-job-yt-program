@@ -12,6 +12,14 @@ A full-stack recruitment platform connecting job seekers and employers across al
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
 - Required env: `DATABASE_URL` — Postgres connection string, `SESSION_SECRET` — HMAC token signing
 
+## Deployment Steps (Live Server)
+
+1. **Environment**: Set `DATABASE_URL`, `SESSION_SECRET`, and `NODE_ENV=production` on your host.
+2. **Install**: Run `pnpm install --frozen-lockfile`.
+3. **Build**: Run `pnpm run build`. This generates the compiled API and the static frontend bundle.
+4. **Database**: Run `pnpm --filter @workspace/db run push` to ensure the live DB matches the schema.
+5. **Start**: Run `pnpm --filter @workspace/api-server start` (or `node artifacts/api-server/dist/index.js`).
+
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9

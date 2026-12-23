@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company Profile Editor — KenyaJobs</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Dynamic Header Navbar -->
+  <header class="header">
+    <div class="container navbar" id="navbar"></div>
+  </header>
+
+  <!-- Employer Company Container -->
+  <main class="container">
+    <div class="dashboard-container">
+      
+      <!-- Sidebar Navigation -->
+      <aside class="dashboard-sidebar">
+        <div class="card" style="padding: 20px">
+          <ul class="sidebar-menu">
+            <li class="sidebar-item"><a href="employer-dashboard.html"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
+            <li class="sidebar-item"><a href="employer-jobs.html"><i data-lucide="list"></i> Manage Listings</a></li>
+            <li class="sidebar-item"><a href="employer-new-job.html"><i data-lucide="plus-circle"></i> Post a Job</a></li>
+            <li class="sidebar-item active"><a href="employer-company.html"><i data-lucide="building"></i> Company Profile</a></li>
+            <li class="sidebar-item" style="border-top:1px solid var(--border-color); margin-top:10px; padding-top:10px"><a href="#" id="sidebar-logout-btn"><i data-lucide="log-out"></i> Log Out</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Company Profile Editor Panel -->
+      <section class="dashboard-content">
+        <div class="dash-header">
+          <div>
+            <h1 style="font-size: 1.75rem; font-family: var(--font-heading)">Employer Profile Settings</h1>
+            <p style="color: var(--text-muted)">Configure your public company showcase card</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <form id="company-profile-form">
+            
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px" class="grid-2">
+              <div class="form-group">
+                <label for="comp-name" class="form-label">Official Company Name</label>
+                <input type="text" id="comp-name" class="form-control" placeholder="e.g. Safaricom PLC" required>
+              </div>
+
+              <div class="form-group">
+                <label for="comp-industry" class="form-label">Industry Sector</label>
+                <select id="comp-industry" class="form-control" style="cursor: pointer" required>
+                  <option value="">Select Industry</option>
+                  <option value="Technology">Technology & Software</option>
+                  <option value="Finance">Finance & Banking</option>
+                  <option value="Engineering">Engineering & Energy</option>
+                  <option value="Healthcare">Healthcare & Medical</option>
+                  <option value="Media">Media & Communications</option>
+                  <option value="Hospitality">Hospitality & Tourism</option>
+                  <option value="NGO">NGO & Non-Profit</option>
+                  <option value="Government">Government & Public Sector</option>
+                  <option value="Education">Education & Academic</option>
+                  <option value="Agriculture">Agriculture & Farming</option>
+                  <option value="Legal">Legal & Compliance</option>
+                  <option value="HR">Human Resources</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px" class="grid-3">
+              <div class="form-group">
+                <label for="comp-county" class="form-label">County Headquarters</label>
+                <select id="comp-county" class="form-control" style="cursor: pointer" required>
+                  <option value="">Select County</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="comp-size" class="form-label">Employee Count</label>
+                <select id="comp-size" class="form-control" style="cursor: pointer" required>
+                  <option value="">Select Size</option>
+                  <option value="1-10">1 - 10 Employees</option>
+                  <option value="11-50">11 - 50 Employees</option>
+                  <option value="51-200">51 - 200 Employees</option>
+                  <option value="201-500">201 - 500 Employees</option>
+                  <option value="501-1000">501 - 1000 Employees</option>
+                  <option value="1000+">More than 1000</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="comp-kra" class="form-label">KRA PIN (Compliance verification)</label>
+                <input type="text" id="comp-kra" class="form-control" placeholder="e.g. A000111222Z" pattern="[a-zA-Z0-9]{11}" required title="KRA PIN must be exactly 11 characters (alphanumeric).">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="comp-web" class="form-label">Website URL</label>
+              <input type="url" id="comp-web" class="form-control" placeholder="https://example.com" required>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 28px">
+              <label for="comp-desc" class="form-label">Company Summary & Mission</label>
+              <textarea id="comp-desc" class="form-control" rows="6" placeholder="Describe what your company does, its values, and why candidates should join..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="padding: 12px 30px;">Save Company Profile</button>
+          </form>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer"></footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+  
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Enforce employer auth
+      if (!window.requireAuth || !window.requireAuth(["employer"])) return;
+
+      const currentUser = window.Store.getCurrentUser();
+      const countySelect = document.getElementById("comp-county");
+
+      // Seed counties list
+      const counties = window.Store.getCounties();
+      counties.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = c;
+        countySelect.appendChild(opt);
+      });
+
+      // Prefill company data if exists
+      const company = window.Store.getCompanyByOwner(currentUser.id);
+      if (company) {
+        document.getElementById("comp-name").value = company.name || "";
+        document.getElementById("comp-industry").value = company.industry || "";
+        document.getElementById("comp-county").value = company.county || "";
+        document.getElementById("comp-size").value = company.employeeCount || "";
+        document.getElementById("comp-kra").value = company.kraPin || "";
+        document.getElementById("comp-web").value = company.websiteUrl || "";
+        document.getElementById("comp-desc").value = company.description || "";
+      }
+
+      // Handle Submit
+      const form = document.getElementById("company-profile-form");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById("comp-name").value.trim();
+        const industry = document.getElementById("comp-industry").value;
+        const county = document.getElementById("comp-county").value;
+        const employeeCount = document.getElementById("comp-size").value;
+        const kraPin = document.getElementById("comp-kra").value.trim().toUpperCase();
+        const websiteUrl = document.getElementById("comp-web").value.trim();
+        const description = document.getElementById("comp-desc").value.trim();
+
+        const companyData = {
+          name,
+          industry,
+          county,
+          employeeCount,
+          kraPin,
+          websiteUrl,
+          description
+        };
+
+        const res = window.Store.updateCompany(currentUser.id, companyData);
+        if (res.success) {
+          window.showToast("Company details updated successfully!", "success");
+        } else {
+          window.showToast("Failed to save company details.", "error");
+        }
+      });
+
+      // Sidebar logout override
+      const sidebarLogout = document.getElementById("sidebar-logout-btn");
+      if (sidebarLogout) {
+        sidebarLogout.addEventListener("click", (e) => {
+          e.preventDefault();
+          window.Store.logout();
+          window.showToast("Logged out successfully!", "success");
+          setTimeout(() => { window.location.href = "index.html"; }, 800);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

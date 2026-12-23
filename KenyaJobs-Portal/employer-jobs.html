@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Jobs — KenyaJobs</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Dynamic Header Navbar -->
+  <header class="header">
+    <div class="container navbar" id="navbar"></div>
+  </header>
+
+  <!-- Employer Jobs Container -->
+  <main class="container">
+    <div class="dashboard-container">
+      
+      <!-- Sidebar Navigation -->
+      <aside class="dashboard-sidebar">
+        <div class="card" style="padding: 20px">
+          <ul class="sidebar-menu">
+            <li class="sidebar-item"><a href="employer-dashboard.html"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
+            <li class="sidebar-item active"><a href="employer-jobs.html"><i data-lucide="list"></i> Manage Listings</a></li>
+            <li class="sidebar-item"><a href="employer-new-job.html"><i data-lucide="plus-circle"></i> Post a Job</a></li>
+            <li class="sidebar-item"><a href="employer-company.html"><i data-lucide="building"></i> Company Profile</a></li>
+            <li class="sidebar-item" style="border-top:1px solid var(--border-color); margin-top:10px; padding-top:10px"><a href="#" id="sidebar-logout-btn"><i data-lucide="log-out"></i> Log Out</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Manage Jobs Panel -->
+      <section class="dashboard-content">
+        <div class="dash-header">
+          <div>
+            <h1 style="font-size: 1.75rem; font-family: var(--font-heading)">Manage Job Listings</h1>
+            <p style="color: var(--text-muted)">Publish, review, or remove your posted positions</p>
+          </div>
+          <a href="employer-new-job.html" class="btn btn-primary">Post New Job</a>
+        </div>
+
+        <!-- Jobs List -->
+        <div class="card">
+          <div class="table-responsive">
+            <table class="table" id="jobs-table">
+              <thead>
+                <tr>
+                  <th>Job Details</th>
+                  <th>County</th>
+                  <th>Deadline</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="jobs-table-body">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+          
+          <div id="jobs-empty-log" style="display: none; text-align: center; padding: 40px; color: var(--text-muted)">
+            <i data-lucide="briefcase" style="width: 36px; height: 36px; opacity: 0.3; margin-bottom: 12px"></i>
+            <p>You haven't posted any jobs yet.</p>
+            <a href="employer-new-job.html" class="btn btn-primary btn-sm" style="margin-top: 15px">Create First Posting</a>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer"></footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+  
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (!window.requireAuth || !window.requireAuth(["employer"])) return;
+
+      const currentUser = window.Store.getCurrentUser();
+      const company = window.Store.getCompanyByOwner(currentUser.id);
+      
+      const tableEl = document.getElementById("jobs-table");
+      const tableBody = document.getElementById("jobs-table-body");
+      const emptyLog = document.getElementById("jobs-empty-log");
+
+      if (!company) {
+        window.location.href = "employer-company.html";
+        return;
+      }
+
+      function renderJobsList() {
+        const jobs = window.Store.getJobs({ companyId: company.id, allStatuses: true });
+        
+        if (jobs.length === 0) {
+          tableEl.style.display = "none";
+          emptyLog.style.display = "block";
+          return;
+        }
+
+        tableEl.style.display = "table";
+        emptyLog.style.display = "none";
+
+        tableBody.innerHTML = jobs.map(job => {
+          return `
+            <tr>
+              <td>
+                <div style="font-weight: 600;"><a href="job-detail.html?id=${job.id}" style="color:var(--foreground);">${job.title}</a></div>
+                <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; font-weight: 500;">Category: ${job.category}</div>
+              </td>
+              <td>${job.county}</td>
+              <td>${job.applicationDeadline}</td>
+              <td><span class="badge badge-success">${job.status}</span></td>
+              <td>
+                <button class="btn btn-danger btn-sm delete-job-btn" data-id="${job.id}">Delete</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        // Bind delete buttons
+        document.querySelectorAll(".delete-job-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-id");
+            if (confirm("Are you sure you want to delete this job posting? This cannot be undone.")) {
+              const res = window.Store.deleteJob(id);
+              if (res.success) {
+                window.showToast("Job posting deleted.", "info");
+                renderJobsList();
+              }
+            }
+          });
+        });
+      }
+
+      // Sidebar logout override
+      const sidebarLogout = document.getElementById("sidebar-logout-btn");
+      if (sidebarLogout) {
+        sidebarLogout.addEventListener("click", (e) => {
+          e.preventDefault();
+          window.Store.logout();
+          window.showToast("Logged out successfully!", "success");
+          setTimeout(() => { window.location.href = "index.html"; }, 800);
+        });
+      }
+
+      renderJobsList();
+    });
+  </script>
+</body>
+</html>

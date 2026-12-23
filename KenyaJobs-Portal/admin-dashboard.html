@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — KenyaJobs</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Admin sub-tabs styling */
+    .tab-nav {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 8px;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+    }
+    .tab-btn.active, .tab-btn:hover {
+      color: var(--primary);
+      background-color: rgba(0, 100, 0, 0.05);
+    }
+    .dark .tab-btn.active, .dark .tab-btn:hover {
+      color: var(--accent);
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+    .tab-pane {
+      display: none;
+    }
+    .tab-pane.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Dynamic Header Navbar -->
+  <header class="header">
+    <div class="container navbar" id="navbar"></div>
+  </header>
+
+  <!-- Admin Dashboard Container -->
+  <main class="container section">
+    
+    <div class="dash-header">
+      <div>
+        <h1 style="font-size: 1.75rem; font-family: var(--font-heading)">System Administration</h1>
+        <p style="color: var(--text-muted)">Monitor metrics and moderate user profiles/jobs</p>
+      </div>
+      <button class="btn btn-outline btn-sm" id="admin-logout-btn">Admin Log Out</button>
+    </div>
+
+    <!-- Stats summary grid -->
+    <div class="dash-stats-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 40px">
+      <div class="card" style="padding: 20px; text-align: center">
+        <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; margin-bottom: 6px">Total Jobs</div>
+        <div style="font-size: 1.85rem; font-weight: 700; color: var(--primary)" id="admin-stat-jobs">0</div>
+      </div>
+      <div class="card" style="padding: 20px; text-align: center">
+        <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; margin-bottom: 6px">Companies</div>
+        <div style="font-size: 1.85rem; font-weight: 700; color: var(--secondary)" id="admin-stat-companies">0</div>
+      </div>
+      <div class="card" style="padding: 20px; text-align: center">
+        <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; margin-bottom: 6px">Job Seekers</div>
+        <div style="font-size: 1.85rem; font-weight: 700; color: var(--accent)" id="admin-stat-seekers">0</div>
+      </div>
+      <div class="card" style="padding: 20px; text-align: center">
+        <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; margin-bottom: 6px">Applications</div>
+        <div style="font-size: 1.85rem; font-weight: 700; color: #3b82f6" id="admin-stat-apps">0</div>
+      </div>
+    </div>
+
+    <!-- Moderation Tabs Navigation -->
+    <div class="tab-nav">
+      <button class="tab-btn active" data-target="tab-users">User Directory</button>
+      <button class="tab-btn" data-target="tab-jobs">Job Listings Manager</button>
+    </div>
+
+    <!-- TAB 1: User Directory -->
+    <div class="tab-pane active" id="tab-users">
+      <div class="card">
+        <h2 style="font-size: 1.25rem; margin-bottom: 16px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px">Registered Accounts</h2>
+        
+        <div class="table-responsive">
+          <table class="table" id="admin-users-table">
+            <thead>
+              <tr>
+                <th>User Account</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Moderate Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-users-table-body">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: Job Listings Manager -->
+    <div class="tab-pane" id="tab-jobs">
+      <div class="card">
+        <h2 style="font-size: 1.25rem; margin-bottom: 16px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px">Moderating Job Listings</h2>
+        
+        <div class="table-responsive">
+          <table class="table" id="admin-jobs-table">
+            <thead>
+              <tr>
+                <th>Job Position</th>
+                <th>Company</th>
+                <th>County</th>
+                <th>Status</th>
+                <th>Moderate Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-jobs-table-body">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer"></footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+  
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Enforce admin auth
+      if (!window.requireAuth || !window.requireAuth(["admin"])) return;
+
+      // 2. Setup Subtab Switching
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const tabPanes = document.querySelectorAll(".tab-pane");
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          tabBtns.forEach(b => b.classList.remove("active"));
+          tabPanes.forEach(p => p.classList.remove("active"));
+          
+          btn.classList.add("active");
+          const target = btn.getAttribute("data-target");
+          document.getElementById(target).classList.add("active");
+        });
+      });
+
+      // 3. Render System Analytics Counters
+      function renderStats() {
+        const stats = window.Store.getAnalytics();
+        document.getElementById("admin-stat-jobs").textContent = stats.totalJobs;
+        document.getElementById("admin-stat-companies").textContent = stats.totalCompanies;
+        document.getElementById("admin-stat-seekers").textContent = stats.totalSeekers;
+        document.getElementById("admin-stat-apps").textContent = stats.totalApplications;
+      }
+
+      // 4. Render User Directory
+      const usersTableBody = document.getElementById("admin-users-table-body");
+      
+      function renderUsersDirectory() {
+        const users = window.Store.getUsersList();
+        
+        usersTableBody.innerHTML = users.map(user => {
+          let statusBadge = user.status === "active" 
+            ? `<span class="badge badge-success">active</span>` 
+            : `<span class="badge badge-danger">suspended</span>`;
+          
+          let actionBtnText = user.status === "active" ? "Suspend" : "Activate";
+          let actionBtnClass = user.status === "active" ? "btn-danger" : "btn-primary";
+          
+          // Cannot modify own admin account
+          let isSelf = user.role === "admin";
+          let actionHtml = isSelf 
+            ? `<span style="font-size: 0.85rem; color: var(--text-muted); font-style: italic;">Protected</span>`
+            : `<button class="btn ${actionBtnClass} btn-sm toggle-user-status" data-id="${user.id}">${actionBtnText}</button>`;
+
+          return `
+            <tr>
+              <td>
+                <div style="font-weight: 600;">${user.fullName}</div>
+                <div style="font-size: 0.8rem; color: var(--text-muted);">${user.email}</div>
+              </td>
+              <td class="capitalize">${user.role}</td>
+              <td>${statusBadge}</td>
+              <td>${actionHtml}</td>
+            </tr>
+          `;
+        }).join("");
+
+        // Bind clicks
+        document.querySelectorAll(".toggle-user-status").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-id");
+            const res = window.Store.toggleUserStatus(id);
+            if (res.success) {
+              window.showToast(`Account status updated to ${res.status}.`, "info");
+              renderUsersDirectory();
+              renderStats(); // Recalculate if counts change
+            } else {
+              window.showToast(res.message || "Failed to update user status.", "error");
+            }
+          });
+        });
+      }
+
+      // 5. Render Jobs moderation panel
+      const jobsTableBody = document.getElementById("admin-jobs-table-body");
+      
+      function renderJobsModeration() {
+        const jobs = window.Store.getJobs({ allStatuses: true });
+        
+        jobsTableBody.innerHTML = jobs.map(job => {
+          const companyName = job.company ? job.company.name : "Company";
+          return `
+            <tr>
+              <td><a href="job-detail.html?id=${job.id}" style="font-weight: 600; color:var(--foreground);" target="_blank">${job.title}</a></td>
+              <td>${companyName}</td>
+              <td>${job.county}</td>
+              <td><span class="badge badge-success">${job.status}</span></td>
+              <td>
+                <button class="btn btn-danger btn-sm delete-job-admin" data-id="${job.id}">Delete</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        // Bind delete clicks
+        document.querySelectorAll(".delete-job-admin").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-id");
+            if (confirm("Are you sure you want to moderate and DELETE this job posting? Candidates will no longer be able to apply.")) {
+              const res = window.Store.deleteJob(id);
+              if (res.success) {
+                window.showToast("Job listing moderated and removed.", "info");
+                renderJobsModeration();
+                renderStats();
+              }
+            }
+          });
+        });
+      }
+
+      // Logout override
+      const adminLogoutBtn = document.getElementById("admin-logout-btn");
+      if (adminLogoutBtn) {
+        adminLogoutBtn.addEventListener("click", () => {
+          window.Store.logout();
+          window.showToast("Admin logged out successfully!", "success");
+          setTimeout(() => { window.location.href = "index.html"; }, 800);
+        });
+      }
+
+      // Initial page draw
+      renderStats();
+      renderUsersDirectory();
+      renderJobsModeration();
+    });
+  </script>
+</body>
+</html>

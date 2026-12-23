@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KenyaJobs — Kenya's Premier Job Opportunity Portal</title>
+  <meta name="description" content="Connect with top employers across all 47 counties in Kenya. Browse tech, finance, health, and engineering vacancies.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Dynamic Header Navbar -->
+  <header class="header">
+    <div class="container navbar" id="navbar"></div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-tag">
+        <span></span> Kenya's Premier Job Platform
+      </div>
+      <h1 class="hero-title">
+        Find Your Next<br>
+        <span>Career Opportunity</span><br>
+        Across Kenya
+      </h1>
+      <p class="hero-subtitle">
+        Connect with top employers across all 47 counties. From Safaricom to UN Kenya, internships to executive roles.
+      </p>
+
+      <!-- Hero Search Card -->
+      <div class="search-bar-card">
+        <form class="search-bar-form" id="landing-search-form">
+          <div class="search-input-group">
+            <i data-lucide="briefcase"></i>
+            <input type="text" id="search-keyword" placeholder="Job title, keyword, company...">
+          </div>
+          <div class="search-input-group">
+            <i data-lucide="map-pin"></i>
+            <select id="search-county">
+              <option value="all">All Counties</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg">Search Jobs</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Counter Bar -->
+  <section class="stats-bar">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <i data-lucide="briefcase"></i>
+          <div class="stat-value" id="stat-jobs">0+</div>
+          <div class="stat-label">Active Jobs</div>
+        </div>
+        <div class="stat-item">
+          <i data-lucide="building-2"></i>
+          <div class="stat-value" id="stat-companies">0</div>
+          <div class="stat-label">Employers</div>
+        </div>
+        <div class="stat-item">
+          <i data-lucide="users"></i>
+          <div class="stat-value" id="stat-seekers">0</div>
+          <div class="stat-label">Job Seekers</div>
+        </div>
+        <div class="stat-item">
+          <i data-lucide="map-pin"></i>
+          <div class="stat-value" id="stat-counties">47</div>
+          <div class="stat-label">Counties Represented</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Grid -->
+  <section class="section" style="background-color: rgba(0, 0, 0, 0.01)">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 40px">
+        <h2 style="font-size: 2rem; margin-bottom: 10px">Browse by Category</h2>
+        <p style="color: var(--text-muted)">Find opportunities in your field of expertise</p>
+      </div>
+      
+      <div class="grid-4" id="categories-grid">
+        <!-- Rendered Dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Jobs Grid -->
+  <section class="section">
+    <div class="container">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px">
+        <div>
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px">
+            <i data-lucide="star" style="color: var(--accent); fill: var(--accent)"></i>
+            <h2 style="font-size: 2rem">Featured Jobs</h2>
+          </div>
+          <p style="color: var(--text-muted)">Top opportunities from leading Kenyan employers</p>
+        </div>
+        <a href="jobs.html" class="btn btn-outline" style="gap: 8px">
+          View All Jobs <i data-lucide="arrow-right"></i>
+        </a>
+      </div>
+
+      <div class="grid-3" id="featured-jobs-grid">
+        <!-- Rendered Dynamically -->
+      </div>
+      
+      <div style="text-align: center; margin-top: 40px">
+        <a href="jobs.html" class="btn btn-outline btn-lg" id="browse-btn">
+          Browse All Jobs
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="section" style="background-color: rgba(0, 0, 0, 0.01)">
+    <div class="container" style="max-width: 900px">
+      <div style="text-align: center; margin-bottom: 60px">
+        <h2 style="font-size: 2rem; margin-bottom: 10px">How KenyaJobs Works</h2>
+        <p style="color: var(--text-muted)">Find your next opportunity in three simple steps</p>
+      </div>
+      
+      <div class="grid-3" style="gap: 40px">
+        <div style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px">
+          <div style="position: relative">
+            <div style="width: 64px; height: 64px; background-color: var(--primary); border-radius: 16px; display: flex; align-items: center; justify-content: center; color: white">
+              <i data-lucide="user-plus" style="width: 28px; height: 28px"></i>
+            </div>
+            <div style="position: absolute; top: -8px; right: -8px; width: 24px; height: 24px; background-color: var(--accent); border-radius: 50%; color: var(--secondary); font-size: 0.75rem; font-weight: bold; display: flex; align-items: center; justify-content: center">1</div>
+          </div>
+          <h3 style="font-size: 1.15rem">Create Your Profile</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6">
+            Build a professional profile with your skills, experience, and preferred location in Kenya.
+          </p>
+        </div>
+        
+        <div style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px">
+          <div style="position: relative">
+            <div style="width: 64px; height: 64px; background-color: var(--primary); border-radius: 16px; display: flex; align-items: center; justify-content: center; color: white">
+              <i data-lucide="search" style="width: 28px; height: 28px"></i>
+            </div>
+            <div style="position: absolute; top: -8px; right: -8px; width: 24px; height: 24px; background-color: var(--accent); border-radius: 50%; color: var(--secondary); font-size: 0.75rem; font-weight: bold; display: flex; align-items: center; justify-content: center">2</div>
+          </div>
+          <h3 style="font-size: 1.15rem">Browse & Apply</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6">
+            Search thousands of jobs across all 47 counties. Apply with one click and track your applications.
+          </p>
+        </div>
+
+        <div style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px">
+          <div style="position: relative">
+            <div style="width: 64px; height: 64px; background-color: var(--primary); border-radius: 16px; display: flex; align-items: center; justify-content: center; color: white">
+              <i data-lucide="trending-up" style="width: 28px; height: 28px"></i>
+            </div>
+            <div style="position: absolute; top: -8px; right: -8px; width: 24px; height: 24px; background-color: var(--accent); border-radius: 50%; color: var(--secondary); font-size: 0.75rem; font-weight: bold; display: flex; align-items: center; justify-content: center">3</div>
+          </div>
+          <h3 style="font-size: 1.15rem">Get Hired</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6">
+            Get shortlisted by top Kenyan employers and land your dream job.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="section" style="background-color: var(--secondary); color: white; text-align: center">
+    <div class="container" style="max-width: 600px">
+      <h2 style="font-size: 2rem; color: white; margin-bottom: 15px">Are You an Employer?</h2>
+      <p style="color: #cbd5e1; margin-bottom: 30px; line-height: 1.6">
+        Post your vacancies and reach thousands of qualified candidates across all 47 Kenyan counties.
+      </p>
+      <div style="display: flex; gap: 15px; justify-content: center">
+        <a href="register.html" class="btn btn-primary btn-lg">Post a Job Free</a>
+        <a href="jobs.html" class="btn btn-outline btn-lg" style="color: white; border-color: rgba(255,255,255,0.3)">Browse Talent</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Navbar -->
+  <footer id="footer"></footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/pages/landing.js"></script>
+</body>
+</html>

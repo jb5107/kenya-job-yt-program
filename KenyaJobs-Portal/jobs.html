@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Jobs — KenyaJobs</title>
+  <meta name="description" content="Search and filter thousands of employment opportunities across Kenya. Filter by county, job type, and experience level.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Dynamic Header Navbar -->
+  <header class="header">
+    <div class="container navbar" id="navbar"></div>
+  </header>
+
+  <!-- Search Header -->
+  <div class="hero" style="padding: 50px 0; text-align: left;">
+    <div class="container">
+      <h1 style="font-size: 2.1rem; color: white; margin-bottom: 8px">Find Your Perfect Job in Kenya</h1>
+      <p style="color: #cbd5e1; margin-bottom: 24px" id="total-jobs-count">Loading opportunities...</p>
+      
+      <div style="display: flex; gap: 12px; align-items: center; max-width: 900px;" class="search-bar-card">
+        <div class="search-bar-form" style="width: 100%; display: flex; gap: 12px;">
+          <div class="search-input-group" style="flex: 1">
+            <i data-lucide="search"></i>
+            <input type="text" id="jobs-search-input" placeholder="Job title, keyword, company...">
+          </div>
+          <button class="btn btn-primary" id="jobs-search-btn" style="padding: 0 30px; height: 50px">Search</button>
+          <button class="btn btn-outline" id="toggle-mobile-filters" style="height: 50px; display: none">
+            <i data-lucide="sliders"></i> Filters
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Jobs Portal Content -->
+  <main class="container section">
+    <div style="display: flex; gap: 30px; align-items: flex-start;">
+      
+      <!-- Filters Sidebar -->
+      <aside class="filter-sidebar" id="filter-sidebar">
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 12px">
+            <h3 style="font-size: 1.1rem; display: flex; align-items: center; gap: 8px">
+              <i data-lucide="sliders-horizontal" style="width: 18px; height: 18px"></i> Filters
+            </h3>
+            <button class="btn btn-outline btn-sm" id="clear-filters-btn" style="padding: 4px 8px; font-size: 0.75rem">Clear All</button>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-county">County</label>
+            <select id="filter-county" class="form-control">
+              <option value="all">All Counties</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-category">Category</label>
+            <select id="filter-category" class="form-control">
+              <option value="all">All Categories</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-type">Job Type</label>
+            <select id="filter-type" class="form-control">
+              <option value="all">All Types</option>
+              <option value="full-time">Full-Time</option>
+              <option value="part-time">Part-Time</option>
+              <option value="contract">Contract</option>
+              <option value="internship">Internship</option>
+              <option value="attachment">Attachment</option>
+              <option value="volunteer">Volunteer</option>
+              <option value="remote">Remote</option>
+              <option value="hybrid">Hybrid</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-level">Experience Level</label>
+            <select id="filter-level" class="form-control">
+              <option value="all">All Levels</option>
+              <option value="entry">Entry Level</option>
+              <option value="mid">Mid Level</option>
+              <option value="senior">Senior Level</option>
+              <option value="executive">Executive Level</option>
+            </select>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Jobs Results Panel -->
+      <section style="flex: 1; min-width: 0;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <p style="font-size: 0.95rem; color: var(--text-muted);" id="results-count">Finding jobs...</p>
+        </div>
+
+        <!-- Jobs Cards Container -->
+        <div class="grid-2" id="jobs-list-container">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="jobs-empty-state" style="display: none; text-align: center; padding: 60px 20px; color: var(--text-muted);">
+          <i data-lucide="briefcase" style="width: 48px; height: 48px; opacity: 0.3; margin-bottom: 16px;"></i>
+          <h3 style="font-size: 1.25rem; margin-bottom: 8px">No Jobs Found</h3>
+          <p style="font-size: 0.9rem">We couldn't find any positions matching your search. Try resetting your filters.</p>
+        </div>
+
+        <!-- Pagination -->
+        <div style="display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 40px" id="pagination-controls">
+          <button class="btn btn-outline btn-sm" id="prev-page-btn">Previous</button>
+          <span style="font-size: 0.9rem; color: var(--text-muted)" id="page-indicator">Page 1 of 1</span>
+          <button class="btn btn-outline btn-sm" id="next-page-btn">Next</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer"></footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/pages/jobs.js"></script>
+</body>
+</html>

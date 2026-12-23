@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employer Dashboard — KenyaJobs</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Dynamic Header Navbar -->
+  <header class="header">
+    <div class="container navbar" id="navbar"></div>
+  </header>
+
+  <!-- Employer Dashboard Container -->
+  <main class="container">
+    <div class="dashboard-container">
+      
+      <!-- Sidebar Navigation -->
+      <aside class="dashboard-sidebar">
+        <div class="card" style="padding: 20px">
+          <ul class="sidebar-menu">
+            <li class="sidebar-item active"><a href="employer-dashboard.html"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
+            <li class="sidebar-item"><a href="employer-jobs.html"><i data-lucide="list"></i> Manage Listings</a></li>
+            <li class="sidebar-item"><a href="employer-new-job.html"><i data-lucide="plus-circle"></i> Post a Job</a></li>
+            <li class="sidebar-item"><a href="employer-company.html"><i data-lucide="building"></i> Company Profile</a></li>
+            <li class="sidebar-item" style="border-top:1px solid var(--border-color); margin-top:10px; padding-top:10px"><a href="#" id="sidebar-logout-btn"><i data-lucide="log-out"></i> Log Out</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Dashboard Content Panel -->
+      <section class="dashboard-content">
+        <div class="dash-header">
+          <div>
+            <h1 style="font-size: 1.75rem; font-family: var(--font-heading)" id="welcome-employer-title">Employer Console</h1>
+            <p style="color: var(--text-muted)">Manage candidate submissions and platform opportunities</p>
+          </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="dash-stats-grid">
+          <div class="card" style="padding: 20px; text-align: center">
+            <div style="font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; margin-bottom: 6px">Active Job Openings</div>
+            <div style="font-size: 1.85rem; font-weight: 700; color: var(--primary)" id="count-employer-jobs">0</div>
+          </div>
+          <div class="card" style="padding: 20px; text-align: center">
+            <div style="font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; margin-bottom: 6px">Total Candidates Applied</div>
+            <div style="font-size: 1.85rem; font-weight: 700; color: var(--secondary)" id="count-employer-apps">0</div>
+          </div>
+          <div class="card" style="padding: 20px; text-align: center">
+            <div style="font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; margin-bottom: 6px">Company Status</div>
+            <div style="margin-top: 6px" id="employer-verify-badge"><span class="badge badge-secondary">Pending Verification</span></div>
+          </div>
+        </div>
+
+        <!-- Applicants Submissions Table -->
+        <div class="card">
+          <h2 style="font-size: 1.25rem; margin-bottom: 16px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px">Recent Candidate Applications</h2>
+          
+          <div class="table-responsive">
+            <table class="table" id="applicants-table">
+              <thead>
+                <tr>
+                  <th>Candidate</th>
+                  <th>Applied Position</th>
+                  <th>Date Submitted</th>
+                  <th>Current Status</th>
+                  <th>Cover Letter</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="applicants-table-body">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+          <div id="applicants-empty-log" style="display: none; text-align: center; padding: 40px; color: var(--text-muted)">
+            <i data-lucide="users" style="width: 36px; height: 36px; opacity: 0.3; margin-bottom: 12px"></i>
+            <p>No candidates have applied for your jobs yet.</p>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Cover Letter Details Dialog Modal -->
+  <div class="modal-overlay" id="app-modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 style="font-size: 1.15rem">Candidate Cover Letter</h3>
+        <button class="modal-close-btn" id="close-modal-btn"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px">
+          Submitted by <strong id="modal-candidate-name"></strong> for the position <span id="modal-job-title"></span>.
+        </p>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px" id="modal-candidate-info">
+          Email: <span id="modal-candidate-email"></span> | Skills: <span id="modal-candidate-skills"></span> | Education: <span id="modal-candidate-edu"></span> | Experience: <span id="modal-candidate-exp"></span> yrs
+        </p>
+        <div style="background-color: var(--background); padding: 16px; border-radius: var(--radius-md); font-size: 0.95rem; white-space: pre-wrap; max-height: 250px; overflow-y: auto;" id="modal-cover-letter-text"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" id="close-modal-btn-2">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer id="footer"></footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/pages/employer-dashboard.js"></script>
+</body>
+</html>

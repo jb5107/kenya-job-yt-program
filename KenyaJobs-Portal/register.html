@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register Account — KenyaJobs</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Dynamic Header Navbar -->
+  <header class="header">
+    <div class="container navbar" id="navbar"></div>
+  </header>
+
+  <!-- Register Main Content -->
+  <main class="container section">
+    
+    <div class="card auth-card">
+      <div class="auth-header">
+        <h1 class="auth-title">Create Account</h1>
+        <p style="color: var(--text-muted)">Join KenyaJobs to find employment or recruit top local talent</p>
+      </div>
+
+      <!-- Error Message Box -->
+      <div id="register-error-box" style="display: none; background-color: rgba(239, 68, 68, 0.1); color: var(--destructive); padding: 12px 16px; border-radius: var(--radius-sm); font-size: 0.9rem; margin-bottom: 20px; font-weight: 500;">
+        Registration failed.
+      </div>
+
+      <form id="register-form">
+        <div class="form-group">
+          <label for="fullName" class="form-label">Full Name</label>
+          <input type="text" id="fullName" class="form-control" placeholder="Emmanuel Mutinda" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="form-label">Email Address</label>
+          <input type="email" id="email" class="form-control" placeholder="emj5107@gmail.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="role" class="form-label">I want to register as a...</label>
+          <select id="role" class="form-control" style="cursor: pointer" required>
+            <option value="seeker">Job Seeker (Browse & Apply to jobs)</option>
+            <option value="employer">Employer / Recruiter (Post jobs & Manage hires)</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" id="password" class="form-control" placeholder="••••••••" minlength="6" required>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 24px">
+          <label for="confirm-password" class="form-label">Confirm Password</label>
+          <input type="password" id="confirm-password" class="form-control" placeholder="••••••••" minlength="6" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">Create Account</button>
+      </form>
+
+      <p class="auth-redirect">
+        Already have an account? <a href="login.html">Sign In here</a>
+      </p>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer"></footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+  
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (!window.Store) return;
+
+      const form = document.getElementById("register-form");
+      const errorBox = document.getElementById("register-error-box");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        errorBox.style.display = "none";
+
+        const fullName = document.getElementById("fullName").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const role = document.getElementById("role").value;
+        const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirm-password").value;
+
+        if (password !== confirmPassword) {
+          errorBox.textContent = "Passwords do not match.";
+          errorBox.style.display = "block";
+          window.showToast("Passwords do not match.", "error");
+          return;
+        }
+
+        const res = window.Store.register(fullName, email, password, role);
+        if (res.success) {
+          window.showToast("Account created successfully!", "success");
+          
+          setTimeout(() => {
+            if (role === "seeker") {
+              window.location.href = "seeker-profile.html"; // Go edit profile
+            } else if (role === "employer") {
+              window.location.href = "employer-company.html"; // Go edit company
+            } else {
+              window.location.href = "index.html";
+            }
+          }, 800);
+        } else {
+          errorBox.textContent = res.message || "Failed to create account.";
+          errorBox.style.display = "block";
+          window.showToast(res.message || "Registration failed.", "error");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
