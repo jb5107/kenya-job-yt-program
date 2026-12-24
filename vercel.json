@@ -1,15 +1,8 @@
 {
   "version": 2,
-  "builds": [
-    {
-      "src": "KenyaJobs-Portal/**",
-      "use": "@vercel/static"
-    }
-  ],
-  "routes": [
-    {
-      "src": "/(.*)",
-      "dest": "/KenyaJobs-Portal/$1"
-    }
-  ]
+  "buildCommand": null,
+  "outputDirectory": "KenyaJobs-Portal",
+  "installCommand": null,
+  "framework": null,
+  "cleanUrls": true
 }
